@@ -1,26 +1,398 @@
 @import "tailwindcss";
 
+/* ─── Design Tokens ─────────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #F7F5EF;
+  --panel: #FFFFFF;
+  --grid: #E0DCCB;
+  --ink: #16181D;
+  --body: #3A3A34;
+  --muted: #6B6B63;
+  --blue: #2F6FED;
+  --pink: #FF3E7F;
+  --yellow: #FFD23F;
+  --green: #16C79A;
+
+  --font-display: var(--next-font-display, 'Space Grotesk', sans-serif);
+  --font-body:    var(--next-font-body, 'IBM Plex Sans', sans-serif);
+  --font-mono:    var(--next-font-mono, 'IBM Plex Mono', monospace);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html.dark {
+  --bg: #16181D;
+  --panel: #1E2026;
+  --grid: #2C2F36;
+  --ink: #F7F5EF;
+  --body: #D1CFCD;
+  --muted: #9E9C9A;
+  --blue: #5B8FFF;
+  --pink: #FF6B9E;
+  --yellow: #FFE066;
+  --green: #2EE5B6;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ─── Reset & Base ──────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--body);
+  font-family: var(--font-body);
+  line-height: 1.7;
+  overflow-x: hidden;
 }
+
+/* ─── Typography ────────────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+code, kbd, samp, pre {
+  font-family: var(--font-mono);
+}
+
+/* ─── Focus Visible ─────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* ─── Selection ─────────────────────────────────────────────────── */
+::selection {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--grid); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+/* ─── Utility Classes ───────────────────────────────────────────── */
+.font-display { font-family: var(--font-display); }
+.font-body    { font-family: var(--font-body); }
+.font-mono    { font-family: var(--font-mono); }
+
+.text-ink   { color: var(--ink); }
+.text-body  { color: var(--body); }
+.text-muted { color: var(--muted); }
+.text-blue  { color: var(--blue); }
+.text-pink  { color: var(--pink); }
+.text-yellow { color: var(--yellow); }
+.text-green { color: var(--green); }
+
+/* ─── Accent Chips ──────────────────────────────────────────────── */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  border: 1.5px solid currentColor;
+}
+
+.chip-blue   { color: var(--blue);   background: color-mix(in srgb, var(--blue)   15%, transparent); border-color: var(--blue); }
+.chip-pink   { color: var(--pink);   background: color-mix(in srgb, var(--pink)   12%, transparent); border-color: var(--pink); }
+.chip-yellow { color: #a07a00;       background: color-mix(in srgb, var(--yellow) 25%, transparent); border-color: var(--yellow); }
+.chip-green  { color: var(--green);  background: color-mix(in srgb, var(--green)  15%, transparent); border-color: var(--green); }
+
+/* ─── Section Labels (FIG.XX) ───────────────────────────────────── */
+.fig-label {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 3px;
+  margin-bottom: 8px;
+}
+
+/* ─── Reveal Animation ──────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ─── Panel / Card ──────────────────────────────────────────────── */
+.card {
+  background: var(--panel);
+  border-radius: 8px;
+  transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+}
+
+.card:hover {
+  box-shadow: 0 6px 28px -8px rgba(47,111,237,0.18);
+  transform: translateY(-3px);
+}
+
+/* ─── Button ────────────────────────────────────────────────────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--pink);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 10px 22px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.btn-primary:hover {
+  background: #e0326d;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -6px rgba(255,62,127,0.45);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--blue);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 9px 20px;
+  border-radius: 6px;
+  border: 1.5px solid var(--blue);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.btn-secondary:hover {
+  background: color-mix(in srgb, var(--blue) 10%, transparent);
+  transform: translateY(-2px);
+}
+
+/* ─── Nav Progress Bar ──────────────────────────────────────────── */
+.nav-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--blue), var(--pink));
+  z-index: 100;
+  transition: width 0.1s linear;
+  border-radius: 0 999px 999px 0;
+}
+
+/* ─── CAD Cursor Readout ────────────────────────────────────────── */
+.cursor-readout {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--yellow);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 4px;
+  z-index: 90;
+  pointer-events: none;
+  letter-spacing: 0.05em;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  user-select: none;
+}
+
+/* ─── Title Block (Hero) ────────────────────────────────────────── */
+.title-block {
+  border-radius: 4px;
+  overflow: hidden;
+  font-family: var(--font-mono);
+}
+
+.title-block-row {
+  display: flex;
+}
+
+.title-block-row:last-child {
+}
+
+.title-block-cell {
+  padding: 6px 14px;
+  font-size: 0.72rem;
+  flex: 1;
+}
+
+.title-block-cell:last-child {
+  border-right: none;
+}
+
+.title-block-label {
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 2px;
+}
+
+.title-block-value {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ─── Skill Pill ────────────────────────────────────────────────── */
+.skill-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  background: var(--panel);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--body);
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+.skill-pill:hover {
+  color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 6%, var(--panel));
+}
+
+/* ─── Stat Card ─────────────────────────────────────────────────── */
+.stat-card {
+  background: var(--panel);
+  border-radius: 8px;
+  padding: 24px 28px;
+  text-align: center;
+  transition: border-color 0.25s;
+}
+
+.stat-card:hover {
+}
+
+/* ─── Project Card ──────────────────────────────────────────────── */
+.project-card {
+  background: var(--panel);
+  border-radius: 8px;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+  will-change: transform;
+}
+
+.project-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(47,111,237,0.09) 0%, transparent 65%);
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.project-card:hover::before {
+  opacity: 1;
+}
+
+.project-card:hover {
+  box-shadow: 0 12px 40px -12px rgba(47,111,237,0.2);
+  transform: translateY(-4px) rotate3d(1, 0, 0, 1deg);
+}
+
+/* ─── Contact ───────────────────────────────────────────────────── */
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--body);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  padding: 8px 0;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.contact-link:hover {
+  color: var(--blue);
+  border-color: var(--blue);
+}
+
+/* ─── Section Wrapper ───────────────────────────────────────────── */
+.section-wrapper {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 100px 24px;
+}
+
+@media (max-width: 768px) {
+  .section-wrapper {
+    padding: 72px 18px;
+  }
+}
+
+/* ─── Grid overlay for hero ─────────────────────────────────────── */
+.corner-mark {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: var(--muted);
+  border-style: solid;
+  opacity: 0.5;
+}
+
+.corner-mark.tl { top: 16px; left: 16px; border-width: 1px 0 0 1px; }
+.corner-mark.tr { top: 16px; right: 16px; border-width: 1px 1px 0 0; }
+.corner-mark.bl { bottom: 16px; left: 16px; border-width: 0 0 1px 1px; }
+.corner-mark.br { bottom: 16px; right: 16px; border-width: 0 1px 1px 0; }
+
+.hover-nav-dropdown-item:hover {
+  background: color-mix(in srgb, var(--blue) 8%, var(--panel)) !important;
+  color: var(--blue) !important;
+}
+

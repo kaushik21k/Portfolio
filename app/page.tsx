@@ -1,65 +1,73 @@
-import Image from "next/image";
+import { getGitHubData } from '@/lib/github';
+import Nav from '@/components/Nav';
+import Hero from '@/components/Hero';
+import About from '@/components/About';
+import Skills from '@/components/Skills';
+import Projects from '@/components/Projects';
+import Stats from '@/components/Stats';
+import Contact from '@/components/Contact';
+import ClientShell from '@/components/ClientShell';
 
-export default function Home() {
+const LOGOS = ["KAUSHIK", "FULLSTACK", "AI ENTHUSIAST", "DEVELOPER", "CREATIVE", "ENGINEERING"];
+
+// Server Component — fetches GitHub data on the server so first paint has real content
+export default async function Home() {
+  const { user, repos, lastUpdated, error } = await getGitHubData();
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <ClientShell>
+      <Nav />
+      <main>
+        <Hero />
+
+        {/* Marquee from Example */}
+        <div style={{ background: 'var(--bg)', borderTop: '1px solid var(--grid)', borderBottom: '1px solid var(--grid)', paddingTop: '20px', paddingBottom: '20px', overflow: 'hidden' }}>
+          <div className="marquee-container" style={{ padding: '12px 0' }}>
+            <div className="marquee-content">
+              {[...LOGOS, ...LOGOS, ...LOGOS].map((logo, i) => (
+                <span
+                  key={i}
+                  style={{
+                    color: 'var(--muted)',
+                    fontSize: '0.7rem',
+                    letterSpacing: '0.3em',
+                    textTransform: 'uppercase',
+                    fontWeight: 500,
+                    marginRight: '64px',
+                    display: 'inline-block'
+                  }}
+                >
+                  {logo}
+                </span>
+              ))}
+            </div>
+          </div>
+          <style>{`
+            @keyframes marquee {
+              0% { transform: translateX(0); }
+              100% { transform: translateX(-33.333%); }
+            }
+            .marquee-container {
+              width: 100%;
+              overflow: hidden;
+            }
+            .marquee-content {
+              display: flex;
+              white-space: nowrap;
+              width: max-content;
+              animation: marquee 15s linear infinite;
+            }
+          `}</style>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+
+        <About />
+        <Skills />
+        <Projects repos={repos} />
+        <Stats user={user} lastUpdated={lastUpdated} error={error} />
+        <Contact />
       </main>
-    </div>
+    </ClientShell>
   );
 }
+
+
