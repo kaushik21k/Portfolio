@@ -13,10 +13,10 @@ export default function ClientShell({ children }: { children: React.ReactNode })
   const [showWelcome, setShowWelcome] = useState(true);
 
   useEffect(() => {
-    // Keep the preloader visible for 3.2 seconds total, then fade out
+    // Keep the studio slate brief and snappy (1.35s)
     const timer = setTimeout(() => {
       setShowWelcome(false);
-    }, 3200);
+    }, 1350);
 
     return () => clearTimeout(timer);
   }, []);

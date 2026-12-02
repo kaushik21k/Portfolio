@@ -114,7 +114,7 @@ export default function CustomCursor() {
       document.removeEventListener('mouseover', handleMouseOver);
       document.removeEventListener('mouseout', handleMouseOut);
     };
-  }, [isVisible, isMobile]);
+  }, [isVisible, isMobile, mouseX, mouseY]);
 
   if (isMobile) return null;
 
@@ -149,8 +149,8 @@ export default function CustomCursor() {
       return {
         width: 44,
         height: 44,
-        backgroundColor: 'rgba(255, 62, 127, 0.1)',
-        border: '1.5px solid var(--pink)',
+        backgroundColor: 'rgba(214, 255, 62, 0.12)',
+        border: '1.5px solid var(--lime)',
       };
     }
     // Default circle

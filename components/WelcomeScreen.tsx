@@ -1,38 +1,10 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { useEffect, useState } from 'react';
-
-// Custom inline SVGs to match Lucide Code2, User, and Globe
-const CodeIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="m18 16 4-4-4-4" />
-    <path d="m6 8-4 4 4 4" />
-    <path d="m14.5 4-5 16" />
-  </svg>
-);
-
-const UserIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
-    <circle cx="12" cy="7" r="4" />
-  </svg>
-);
-
-const GlobeIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <circle cx="12" cy="12" r="10" />
-    <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
-    <path d="M2 12h20" />
-  </svg>
-);
+import { useEffect } from 'react';
 
 export default function WelcomeScreen() {
-  const icons = [CodeIcon, UserIcon, GlobeIcon];
-  const [dots, setDots] = useState('');
-
   useEffect(() => {
-    // Disable body scroll when welcome screen is visible
     document.body.style.overflow = 'hidden';
     return () => {
       document.body.style.overflow = 'auto';
@@ -45,175 +17,73 @@ export default function WelcomeScreen() {
       animate={{ opacity: 1 }}
       exit={{
         opacity: 0,
-        scale: 0.98,
+        scale: 1.02,
         transition: {
-          duration: 0.8,
-          ease: [0.22, 1, 0.36, 1],
+          duration: 0.45,
+          ease: [0.16, 1, 0.3, 1],
         },
       }}
-      className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#F7F5EF] overflow-hidden p-5"
-      style={{}}
+      className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#07080B] text-[#F5F7FA] overflow-hidden p-6"
     >
-      {/* Draft Grid Layout Overlay */}
-      <div className="absolute inset-0 pointer-events-none border-[16px] border-[#16181D]/5 flex items-center justify-center">
-        <div className="absolute top-4 left-4 font-mono text-[9px] text-[#16181D]/30 tracking-widest">
-          SYS.PRELOAD // VER_1.0
+      {/* Subtle studio grid */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none opacity-25"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px)',
+          backgroundSize: '48px 48px',
+        }}
+      />
+
+      {/* Viewfinder HUD labels */}
+      <div className="absolute inset-6 pointer-events-none border border-white/10 rounded-xl">
+        <div className="absolute top-3 left-4 font-mono text-[10px] text-white/40 tracking-[0.2em]">
+          SCENE 01 // PORTFOLIO.STUDIO
         </div>
-        <div className="absolute top-4 right-4 font-mono text-[9px] text-[#16181D]/30 tracking-widest">
-          SYS.STATUS // OK
+        <div className="absolute top-3 right-4 font-mono text-[10px] text-[#D6FF3E] tracking-[0.2em] flex items-center gap-2">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#D6FF3E] animate-pulse" />
+          24FPS · REC
         </div>
-        <div className="absolute bottom-4 left-4 font-mono text-[9px] text-[#16181D]/30 tracking-widest">
+        <div className="absolute bottom-3 left-4 font-mono text-[10px] text-white/40 tracking-[0.2em]">
           KAUSHIK_K.DEV
         </div>
-        <div className="absolute bottom-4 right-4 font-mono text-[9px] text-[#16181D]/30 tracking-widest">
-          SCALE 1:1
+        <div className="absolute bottom-3 right-4 font-mono text-[10px] text-white/40 tracking-[0.2em]">
+          REV 3.0 // CINEMA
         </div>
       </div>
 
       <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{
-          duration: 0.8,
-          ease: [0.22, 1, 0.36, 1],
-        }}
-        className="relative text-center text-[#16181D] flex flex-col items-center gap-6 w-full max-w-[360px]"
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+        className="relative text-center flex flex-col items-center gap-5 w-full max-w-[380px]"
       >
-        {/* Animated Drawing/Blueprint Icons */}
+        {/* Aperture ring */}
         <motion.div
-          initial="hidden"
-          animate="visible"
-          variants={{
-            hidden: {},
-            visible: {
-              transition: {
-                staggerChildren: 0.15,
-              },
-            },
-          }}
-          className="flex gap-4 items-center justify-center"
+          animate={{ rotate: 360 }}
+          transition={{ duration: 3, repeat: Infinity, ease: 'linear' }}
+          className="w-14 h-14 rounded-full border border-white/15 border-t-[#D6FF3E] flex items-center justify-center"
         >
-          {icons.map((Icon, i) => (
-            <motion.div
-              key={i}
-              variants={{
-                hidden: {
-                  opacity: 0,
-                  scale: 0.4,
-                  rotate: -90,
-                  y: 40,
-                },
-                visible: {
-                  opacity: 1,
-                  scale: 1,
-                  rotate: 0,
-                  y: 0,
-                },
-              }}
-              transition={{
-                duration: 0.8,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              whileHover={{
-                scale: 1.08,
-              }}
-              className="w-[48px] h-[48px] rounded-lg border border-[#16181D]/15 flex items-center justify-center bg-white/70 backdrop-blur-md shadow-[0_4px_12px_rgba(22,24,29,0.04)]"
-            >
-              <Icon />
-            </motion.div>
-          ))}
+          <div className="w-6 h-6 rounded-full bg-[#D6FF3E]/15 border border-[#D6FF3E]/60" />
         </motion.div>
 
-        {/* Text Reveal */}
-        <div className="flex flex-col items-center gap-1">
-          <div className="flex items-center justify-center gap-2 flex-wrap font-mono">
-            <motion.span
-              initial={{ opacity: 0, x: 50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{
-                delay: 0.6,
-                duration: 0.8,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="text-[clamp(18px,4vw,24px)] font-bold tracking-tight text-[#16181D]"
-            >
-              INITIALIZING
-            </motion.span>
-          </div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              delay: 0.8,
-              duration: 0.9,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="text-[clamp(20px,5vw,28px)] font-black tracking-tight leading-tight text-center font-display"
-          >
-            ENGINEERING NOTEBOOK
-          </motion.h1>
+        <div className="space-y-1.5">
+          <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-[#D6FF3E]">
+            Initializing Studio
+          </p>
+          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">
+            KAUSHIK K
+          </h1>
         </div>
 
-        {/* Subtitle */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 0.6 }}
-          transition={{
-            delay: 1.2,
-            duration: 0.8,
-          }}
-          className="text-xs text-[#16181D]/60 tracking-wider font-mono"
-        >
-          Building Intelligent Web Solutions
-        </motion.p>
-
-        {/* Typewriter Badge */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{
-            delay: 1.4,
-            duration: 0.4,
-          }}
-          className="px-4 py-1.5 rounded border border-[#16181D]/15 bg-white/60 backdrop-blur-md text-[10px] tracking-[0.2em] font-mono text-[#16181D]/70 shadow-sm"
-        >
-          <motion.span
-            initial={{ width: '0ch' }}
-            animate={{ width: '19ch' }}
-            transition={{
-              delay: 1.6,
-              duration: 1.5,
-              ease: 'easeInOut',
-            }}
-            className="inline-block overflow-hidden whitespace-nowrap"
-          >
-            github.com/kaushik21k
-          </motion.span>
-          <motion.span
-            animate={{
-              opacity: [1, 0, 1],
-            }}
-            transition={{
-              duration: 0.5,
-              repeat: Infinity,
-            }}
-            className="ml-[1px]"
-          >
-            _
-          </motion.span>
-        </motion.div>
-
-        {/* Loading drafting bar */}
-        <div className="mt-6 w-[200px] bg-[#16181D]/10 h-[2px] overflow-hidden rounded-full relative">
+        {/* Fast progress bar */}
+        <div className="w-56 h-[2px] bg-white/10 rounded-full overflow-hidden">
           <motion.div
-            initial={{ width: '0%' }}
-            animate={{ width: '100%' }}
-            transition={{
-              duration: 2.8,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="h-full bg-[#16181D]"
+            initial={{ x: '-100%' }}
+            animate={{ x: '0%' }}
+            transition={{ duration: 1.15, ease: [0.16, 1, 0.3, 1] }}
+            className="h-full w-full bg-gradient-to-r from-[#D6FF3E] via-[#5B8FFF] to-[#FF4D8D]"
           />
         </div>
       </motion.div>

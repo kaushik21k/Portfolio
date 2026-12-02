@@ -8,7 +8,14 @@ import Stats from '@/components/Stats';
 import Contact from '@/components/Contact';
 import ClientShell from '@/components/ClientShell';
 
-const LOGOS = ["KAUSHIK", "FULLSTACK", "AI ENTHUSIAST", "DEVELOPER", "CREATIVE", "ENGINEERING"];
+const LOGOS = [
+  'KAUSHIK K',
+  'FULL-STACK ENGINEER',
+  'AI VISION SYSTEMS',
+  'NEXT.JS & REACT',
+  'PYTHON & FASTAPI',
+  'INTERACTIVE 3D',
+];
 
 // Server Component — fetches GitHub data on the server so first paint has real content
 export default async function Home() {
@@ -20,24 +27,36 @@ export default async function Home() {
       <main>
         <Hero />
 
-        {/* Marquee from Example */}
-        <div style={{ background: 'var(--bg)', borderTop: '1px solid var(--grid)', borderBottom: '1px solid var(--grid)', paddingTop: '20px', paddingBottom: '20px', overflow: 'hidden' }}>
-          <div className="marquee-container" style={{ padding: '12px 0' }}>
+        {/* Studio Ticker */}
+        <div
+          style={{
+            background: 'var(--panel)',
+            borderTop: '1px solid var(--grid)',
+            borderBottom: '1px solid var(--grid)',
+            padding: '16px 0',
+            overflow: 'hidden',
+          }}
+        >
+          <div className="marquee-container">
             <div className="marquee-content">
               {[...LOGOS, ...LOGOS, ...LOGOS].map((logo, i) => (
                 <span
                   key={i}
                   style={{
                     color: 'var(--muted)',
-                    fontSize: '0.7rem',
-                    letterSpacing: '0.3em',
+                    fontFamily: 'var(--font-mono)',
+                    fontSize: '0.72rem',
+                    letterSpacing: '0.26em',
                     textTransform: 'uppercase',
                     fontWeight: 500,
-                    marginRight: '64px',
-                    display: 'inline-block'
+                    marginRight: '48px',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '48px',
                   }}
                 >
-                  {logo}
+                  <span>{logo}</span>
+                  <span style={{ color: 'var(--lime)', fontSize: '0.6rem' }}>◆</span>
                 </span>
               ))}
             </div>
@@ -55,7 +74,7 @@ export default async function Home() {
               display: flex;
               white-space: nowrap;
               width: max-content;
-              animation: marquee 15s linear infinite;
+              animation: marquee 18s linear infinite;
             }
           `}</style>
         </div>
@@ -69,5 +88,3 @@ export default async function Home() {
     </ClientShell>
   );
 }
-
-
